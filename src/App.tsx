@@ -3,6 +3,7 @@ import { Header } from './components/Header';
 import { BankRateComparison } from './components/BankRateComparison';
 import { LoanCalculator } from './components/LoanCalculator';
 import { CalculationResults } from './components/CalculationResults';
+import { ConsultationAdminModal } from './components/ConsultationAdminModal';
 import {
   BankRateInfo,
   LoanCategory,
@@ -12,13 +13,14 @@ import {
 } from './types/bank';
 import { calculateLoan } from './utils/loanCalculator';
 import { INITIAL_BANK_RATES } from './data/bankRatesData';
-import { Building2, Sparkles, Heart } from 'lucide-react';
+import { Building2, Sparkles, Heart, ShieldCheck } from 'lucide-react';
 
 export default function App() {
   const [activeTab, setActiveTab] = useState<'comparison' | 'calculator' | 'schedule'>('comparison');
   const [bankRates, setBankRates] = useState<BankRateInfo[]>(INITIAL_BANK_RATES);
   const [lastUpdated, setLastUpdated] = useState<string>('Hôm nay');
   const [isRefreshing, setIsRefreshing] = useState<boolean>(false);
+  const [isAdminModalOpen, setIsAdminModalOpen] = useState<boolean>(false);
 
   // Filters for Comparison
   const [selectedCategory, setSelectedCategory] = useState<LoanCategory>('housing');
@@ -184,6 +186,7 @@ export default function App() {
           lastUpdated={lastUpdated}
           isRefreshing={isRefreshing}
           onRefreshRates={handleRefreshRates}
+          onOpenAdminPortal={() => setIsAdminModalOpen(true)}
           appliedBankName={appliedBank?.name}
         />
 
@@ -230,6 +233,12 @@ export default function App() {
           )}
         </main>
       </div>
+
+      {/* Consultation Requests Admin Portal Modal */}
+      <ConsultationAdminModal
+        isOpen={isAdminModalOpen}
+        onClose={() => setIsAdminModalOpen(false)}
+      />
 
       {/* Footer */}
       <footer className="bg-slate-900 text-slate-400 py-8 border-t border-slate-800 text-xs mt-12 print:hidden">

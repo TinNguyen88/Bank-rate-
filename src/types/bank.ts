@@ -32,6 +32,12 @@ export interface BankRateInfo {
   prepayPenaltyY3: number;
   prepayPenaltyY4Onward: number;
   
+  // Source attribution & transparency
+  officialSource?: string;
+  sourceUrl?: string;
+  baseRateFormula?: string;
+  verifiedDate?: string;
+
   // Extra features / highlights
   highlights: string[];
   specialOffer?: string;

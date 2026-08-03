@@ -32,6 +32,10 @@ export const INITIAL_BANK_RATES: BankRateInfo[] = [
       'Phê duyệt hồ sơ tự động trong 48h'
     ],
     specialOffer: 'Giảm thêm 0.2%/năm cho khách hàng nhận lương qua VCB',
+    officialSource: 'Biểu lãi suất niêm yết công khai Vietcombank & Cổng thông tin Ngân hàng Nhà nước',
+    sourceUrl: 'https://www.vietcombank.com.vn/vi-VN/KHCN/Lai-suat/Lai-suat-cho-vay',
+    baseRateFormula: 'Lãi cơ sở VCB (6.2%) + Biên độ 3.2%',
+    verifiedDate: '01/08/2026',
     lastUpdated: 'Hôm nay',
     isPopular: true,
     isLowest: true,
@@ -66,6 +70,10 @@ export const INITIAL_BANK_RATES: BankRateInfo[] = [
       'Ưu đãi gói bảo hiểm khoản vay'
     ],
     specialOffer: 'Tặng voucher nội thất 10 triệu khi giải ngân trên 2 tỷ',
+    officialSource: 'Trang công khai Biểu Lãi Suất Tín Dụng Cá Nhân BIDV',
+    sourceUrl: 'https://bidv.com.vn/vi/ca-nhan/san-pham-dich-vu/vay-ca-nhan',
+    baseRateFormula: 'Lãi cơ sở BIDV (6.3%) + Biên độ 3.3%',
+    verifiedDate: '01/08/2026',
     lastUpdated: 'Hôm nay',
     isPopular: true,
   },
@@ -97,6 +105,10 @@ export const INITIAL_BANK_RATES: BankRateInfo[] = [
       'Tính lãi theo dư nợ giảm dần',
       'Chấp nhận đa dạng tài sản thế chấp'
     ],
+    officialSource: 'Biểu phí & Lãi suất Vay Mua Nhà VietinBank Niêm Yết',
+    sourceUrl: 'https://www.vietinbank.vn/vn/ca-nhan/lai-suat',
+    baseRateFormula: 'LSCS 12T VietinBank (6.2%) + Biên độ 3.4%',
+    verifiedDate: '01/08/2026',
     lastUpdated: 'Hôm nay',
   },
   {

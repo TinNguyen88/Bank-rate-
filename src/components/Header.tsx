@@ -1,5 +1,5 @@
 import React from 'react';
-import { Building2, Calculator, BarChart3, RefreshCw, Zap } from 'lucide-react';
+import { Building2, Calculator, BarChart3, RefreshCw, Zap, ShieldCheck } from 'lucide-react';
 
 interface HeaderProps {
   activeTab: 'comparison' | 'calculator' | 'schedule';
@@ -7,6 +7,7 @@ interface HeaderProps {
   lastUpdated: string;
   isRefreshing: boolean;
   onRefreshRates: () => void;
+  onOpenAdminPortal?: () => void;
   appliedBankName?: string;
 }
 
@@ -16,6 +17,7 @@ export const Header: React.FC<HeaderProps> = ({
   lastUpdated,
   isRefreshing,
   onRefreshRates,
+  onOpenAdminPortal,
   appliedBankName,
 }) => {
   return (
@@ -42,13 +44,24 @@ export const Header: React.FC<HeaderProps> = ({
             </div>
           </div>
 
-          <div className="flex items-center justify-between md:justify-end gap-3 text-xs">
-            <div className="flex items-center gap-2 bg-slate-800/80 px-3 py-1.5 rounded-lg border border-slate-700/60">
+          <div className="flex items-center justify-between md:justify-end gap-2 sm:gap-3 text-xs">
+            <div className="hidden lg:flex items-center gap-2 bg-slate-800/80 px-3 py-1.5 rounded-lg border border-slate-700/60">
               <span className="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
               <span className="text-slate-300">
-                Lãi suất thực tế: <strong className="text-emerald-400 font-semibold">{lastUpdated}</strong>
+                Lãi suất: <strong className="text-emerald-400 font-semibold">{lastUpdated}</strong>
               </span>
             </div>
+
+            {onOpenAdminPortal && (
+              <button
+                onClick={onOpenAdminPortal}
+                className="flex items-center gap-1.5 bg-emerald-600/30 hover:bg-emerald-600/50 text-emerald-200 border border-emerald-500/40 px-3 py-1.5 rounded-lg font-bold transition cursor-pointer"
+                title="Cổng chuyên viên ngân hàng - Quản lý yêu cầu tư vấn"
+              >
+                <ShieldCheck className="w-4 h-4 text-emerald-400" />
+                <span>Cổng Chuyên Viên</span>
+              </button>
+            )}
 
             <button
               onClick={onRefreshRates}
