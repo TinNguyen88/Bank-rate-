@@ -1,0 +1,6 @@
+{
+  "name": "ĐỊNH CƠ - Loan Calculator & Bank Rate Comparison",
+  "description": "Công cụ tính khoản vay chuyên nghiệp và so sánh lãi suất các ngân hàng Việt Nam theo thời gian thực với biểu đồ trực quan.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
