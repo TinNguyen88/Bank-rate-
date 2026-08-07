@@ -4,7 +4,6 @@ import { BankRateComparison } from './components/BankRateComparison';
 import { LoanCalculator } from './components/LoanCalculator';
 import { CalculationResults } from './components/CalculationResults';
 import { ConsultationAdminModal } from './components/ConsultationAdminModal';
-import { SecuredDemoModal } from './components/SecuredDemoModal';
 import {
   BankRateInfo,
   LoanCategory,
@@ -14,7 +13,6 @@ import {
 } from './types/bank';
 import { calculateLoan } from './utils/loanCalculator';
 import { INITIAL_BANK_RATES } from './data/bankRatesData';
-import { Building2, Sparkles, Heart, ShieldCheck, Lock, ShieldAlert } from 'lucide-react';
 
 export default function App() {
   const [activeTab, setActiveTab] = useState<'comparison' | 'calculator' | 'schedule'>('comparison');
@@ -22,15 +20,6 @@ export default function App() {
   const [lastUpdated, setLastUpdated] = useState<string>('Hôm nay');
   const [isRefreshing, setIsRefreshing] = useState<boolean>(false);
   const [isAdminModalOpen, setIsAdminModalOpen] = useState<boolean>(false);
-
-  // IP Protection & Demo Security State
-  const [isDemoModalOpen, setIsDemoModalOpen] = useState<boolean>(false);
-  const [isWatermarkActive, setIsWatermarkActive] = useState<boolean>(true);
-  const [watermarkText, setWatermarkText] = useState<string>('BẢN QUYỀN DEMO DỰ ÁN TỰ ĐỘNG HOÁ NGÂN HÀNG - CONFIDENTIAL DO NOT COPY');
-  const [isPinProtected, setIsPinProtected] = useState<boolean>(false);
-  const [demoPin, setDemoPin] = useState<string>('2026');
-  const [isUnlocked, setIsUnlocked] = useState<boolean>(true);
-  const [enteredPin, setEnteredPin] = useState<string>('');
 
   // Filters for Comparison
   const [selectedCategory, setSelectedCategory] = useState<LoanCategory>('housing');
@@ -188,133 +177,66 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen bg-slate-50 text-slate-900 font-sans flex flex-col justify-between relative overflow-x-hidden select-none">
-      {/* Watermark Overlay for Demo IP Protection */}
-      {isWatermarkActive && (
-        <div className="fixed inset-0 pointer-events-none z-40 overflow-hidden flex items-center justify-center opacity-[0.06] select-none">
-          <div className="rotate-[-25deg] text-slate-900 font-black text-2xl sm:text-4xl tracking-widest text-center whitespace-pre-line leading-relaxed uppercase">
-            {watermarkText}<br />
-            {watermarkText}<br />
-            {watermarkText}
-          </div>
-        </div>
-      )}
+    <div className="min-h-screen bg-slate-50 text-slate-900 font-sans flex flex-col justify-between">
+      <div>
+        <Header
+          activeTab={activeTab}
+          setActiveTab={setActiveTab}
+          lastUpdated={lastUpdated}
+          isRefreshing={isRefreshing}
+          onRefreshRates={handleRefreshRates}
+          onOpenAdminPortal={() => setIsAdminModalOpen(true)}
+          appliedBankName={appliedBank?.name}
+        />
 
-      {/* PIN Protection Lock Screen */}
-      {isPinProtected && !isUnlocked ? (
-        <div className="min-h-screen bg-slate-900 text-white flex items-center justify-center p-4 z-50">
-          <div className="bg-slate-800 p-8 rounded-2xl max-w-md w-full border border-slate-700 shadow-2xl text-center space-y-6">
-            <div className="w-16 h-16 rounded-2xl bg-amber-500/20 text-amber-400 border border-amber-500/30 flex items-center justify-center mx-auto">
-              <Lock className="w-8 h-8" />
-            </div>
-            <div>
-              <h2 className="text-xl font-bold">Màn Hình Trình Chiếu Demo Khóa PIN</h2>
-              <p className="text-xs text-slate-400 mt-1">
-                Ứng dụng này đang được bảo vệ ở chế độ bảo mật bản quyền ý tưởng. Vui lòng nhập mã PIN xác thực để truy cập.
-              </p>
-            </div>
-            <form onSubmit={(e) => {
-              e.preventDefault();
-              if (enteredPin === demoPin) {
-                setIsUnlocked(true);
-              } else {
-                alert('Mã PIN không chính xác!');
-              }
-            }} className="space-y-4">
-              <input
-                type="password"
-                maxLength={6}
-                value={enteredPin}
-                onChange={(e) => setEnteredPin(e.target.value)}
-                placeholder="Nhập mã PIN (vd: 2026)"
-                className="w-full text-center tracking-widest text-lg font-mono font-bold py-3 bg-slate-900 border border-slate-700 rounded-xl focus:ring-2 focus:ring-amber-500 text-amber-400"
-              />
-              <button
-                type="submit"
-                className="w-full py-3 bg-amber-500 hover:bg-amber-600 text-slate-950 font-black rounded-xl transition shadow-lg cursor-pointer"
-              >
-                Mở Khóa Trình Chiếu Demo
-              </button>
-            </form>
-          </div>
-        </div>
-      ) : (
-        <div>
-          <Header
-            activeTab={activeTab}
-            setActiveTab={setActiveTab}
-            lastUpdated={lastUpdated}
-            isRefreshing={isRefreshing}
-            onRefreshRates={handleRefreshRates}
-            onOpenAdminPortal={() => setIsAdminModalOpen(true)}
-            onOpenDemoSecuredModal={() => setIsDemoModalOpen(true)}
-            appliedBankName={appliedBank?.name}
-            isWatermarkActive={isWatermarkActive}
-          />
+        <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
+          {/* TAB 1: Bank Rate Comparison */}
+          {activeTab === 'comparison' && (
+            <BankRateComparison
+              bankRates={bankRates}
+              selectedCategory={selectedCategory}
+              setSelectedCategory={setSelectedCategory}
+              selectedGroup={selectedGroup}
+              setSelectedGroup={setSelectedGroup}
+              onApplyBankToCalculator={handleApplyBankToCalculator}
+              isRefreshing={isRefreshing}
+              onRefresh={handleRefreshRates}
+            />
+          )}
 
-          <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
-            {/* TAB 1: Bank Rate Comparison */}
-            {activeTab === 'comparison' && (
-              <BankRateComparison
-                bankRates={bankRates}
-                selectedCategory={selectedCategory}
-                setSelectedCategory={setSelectedCategory}
-                selectedGroup={selectedGroup}
-                setSelectedGroup={setSelectedGroup}
-                onApplyBankToCalculator={handleApplyBankToCalculator}
-                isRefreshing={isRefreshing}
-                onRefresh={handleRefreshRates}
-              />
-            )}
-
-            {/* TAB 2: Interactive Loan Calculator */}
-            {activeTab === 'calculator' && (
-              <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-                <div className="lg:col-span-5">
-                  <LoanCalculator
-                    input={loanInput}
-                    setInput={setLoanInput}
-                    onCalculate={handleCalculate}
-                    onReset={handleResetForm}
-                    appliedBankInfo={appliedBank}
-                    onClearAppliedBank={() => setAppliedBank(null)}
-                  />
-                </div>
-
-                <div className="lg:col-span-7">
-                  <CalculationResults summary={summary} />
-                </div>
+          {/* TAB 2: Interactive Loan Calculator */}
+          {activeTab === 'calculator' && (
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+              <div className="lg:col-span-5">
+                <LoanCalculator
+                  input={loanInput}
+                  setInput={setLoanInput}
+                  onCalculate={handleCalculate}
+                  onReset={handleResetForm}
+                  appliedBankInfo={appliedBank}
+                  onClearAppliedBank={() => setAppliedBank(null)}
+                />
               </div>
-            )}
 
-            {/* TAB 3: Full Payment Schedule & APR Analysis */}
-            {activeTab === 'schedule' && (
-              <div className="space-y-6">
+              <div className="lg:col-span-7">
                 <CalculationResults summary={summary} />
               </div>
-            )}
-          </main>
-        </div>
-      )}
+            </div>
+          )}
+
+          {/* TAB 3: Full Payment Schedule & APR Analysis */}
+          {activeTab === 'schedule' && (
+            <div className="space-y-6">
+              <CalculationResults summary={summary} />
+            </div>
+          )}
+        </main>
+      </div>
 
       {/* Consultation Requests Admin Portal Modal */}
       <ConsultationAdminModal
         isOpen={isAdminModalOpen}
         onClose={() => setIsAdminModalOpen(false)}
-      />
-
-      {/* Secured Demo & IP Protection Modal */}
-      <SecuredDemoModal
-        isOpen={isDemoModalOpen}
-        onClose={() => setIsDemoModalOpen(false)}
-        isWatermarkActive={isWatermarkActive}
-        setIsWatermarkActive={setIsWatermarkActive}
-        watermarkText={watermarkText}
-        setWatermarkText={setWatermarkText}
-        isPinProtected={isPinProtected}
-        setIsPinProtected={setIsPinProtected}
-        demoPin={demoPin}
-        setDemoPin={setDemoPin}
       />
 
       {/* Footer */}
