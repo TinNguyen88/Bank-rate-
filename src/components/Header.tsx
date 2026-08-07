@@ -1,5 +1,5 @@
 import React from 'react';
-import { Building2, Calculator, BarChart3, RefreshCw, Zap, ShieldCheck } from 'lucide-react';
+import { Building2, Calculator, BarChart3, RefreshCw, Zap, ShieldCheck, Lock } from 'lucide-react';
 
 interface HeaderProps {
   activeTab: 'comparison' | 'calculator' | 'schedule';
@@ -8,7 +8,9 @@ interface HeaderProps {
   isRefreshing: boolean;
   onRefreshRates: () => void;
   onOpenAdminPortal?: () => void;
+  onOpenDemoSecuredModal?: () => void;
   appliedBankName?: string;
+  isWatermarkActive?: boolean;
 }
 
 export const Header: React.FC<HeaderProps> = ({
@@ -18,7 +20,9 @@ export const Header: React.FC<HeaderProps> = ({
   isRefreshing,
   onRefreshRates,
   onOpenAdminPortal,
+  onOpenDemoSecuredModal,
   appliedBankName,
+  isWatermarkActive,
 }) => {
   return (
     <header className="bg-gradient-to-r from-slate-900 via-blue-950 to-slate-900 text-white shadow-xl border-b border-blue-900/50 sticky top-0 z-50">
@@ -51,6 +55,22 @@ export const Header: React.FC<HeaderProps> = ({
                 Lãi suất: <strong className="text-emerald-400 font-semibold">{lastUpdated}</strong>
               </span>
             </div>
+
+            {onOpenDemoSecuredModal && (
+              <button
+                onClick={onOpenDemoSecuredModal}
+                className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg font-bold transition cursor-pointer border ${
+                  isWatermarkActive
+                    ? 'bg-amber-500/20 text-amber-300 border-amber-500/50 animate-pulse'
+                    : 'bg-indigo-600/30 hover:bg-indigo-600/50 text-indigo-200 border border-indigo-500/40'
+                }`}
+                title="Cấu hình Bảo mật IP Demo & Watermark bản quyền"
+              >
+                <Lock className="w-4 h-4 text-amber-400" />
+                <span className="hidden sm:inline">Bảo Mật Demo IP</span>
+                <span className="sm:hidden">Demo IP</span>
+              </button>
+            )}
 
             {onOpenAdminPortal && (
               <button
